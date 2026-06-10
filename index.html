@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An elegant, modern machine learning dashboard to classify Iris flower species in real-time. Created with high-end dark mode aesthetics, interactive sliders, and detailed feature analysis.">
+    <title>Iris Flora AI - Species Classifier & Analytics Dashboard</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS Link -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        <!-- Dashboard Header -->
+        <header class="dashboard-header">
+            <div class="logo-area">
+                <span class="flower-icon">🌸</span>
+                <div class="title-meta">
+                    <h1>Iris Flora AI</h1>
+                    <p class="subtitle">Machine Learning Species Classifier & Analytics</p>
+                </div>
+            </div>
+            <div class="model-badge">
+                <span class="badge-dot"></span>
+                <span class="badge-text">Logistic Regression Active</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Panel: Input controls -->
+            <section class="dashboard-card input-panel">
+                <div class="card-header">
+                    <h2>Flower Measurements</h2>
+                    <p class="card-desc">Adjust the sliders or input values to customize the flower features.</p>
+                </div>
+                
+                <form id="prediction-form" class="prediction-form">
+                    <!-- Sepal Length -->
+                    <div class="control-group">
+                        <div class="control-header">
+                            <label for="sepal-length-slider">Sepal Length (cm)</label>
+                            <div class="value-inputs">
+                                <input type="number" id="sepal-length-num" min="4.0" max="8.0" step="0.1" value="5.1" class="num-input" aria-label="Sepal Length Number Input">
+                                <span class="unit">cm</span>
+                            </div>
+                        </div>
+                        <input type="range" id="sepal-length-slider" name="sepal_length" min="4.0" max="8.0" step="0.1" value="5.1" class="slider-input">
+                        <div class="slider-ticks">
+                            <span>4.0</span>
+                            <span class="tick-avg" style="left: 27.5%">Setosa (5.0)</span>
+                            <span class="tick-avg" style="left: 47.5%">Versi (5.9)</span>
+                            <span class="tick-avg" style="left: 65.0%">Virgi (6.6)</span>
+                            <span>8.0</span>
+                        </div>
+                    </div>
+
+                    <!-- Sepal Width -->
+                    <div class="control-group">
+                        <div class="control-header">
+                            <label for="sepal-width-slider">Sepal Width (cm)</label>
+                            <div class="value-inputs">
+                                <input type="number" id="sepal-width-num" min="2.0" max="4.5" step="0.1" value="3.5" class="num-input" aria-label="Sepal Width Number Input">
+                                <span class="unit">cm</span>
+                            </div>
+                        </div>
+                        <input type="range" id="sepal-width-slider" name="sepal_width" min="2.0" max="4.5" step="0.1" value="3.5" class="slider-input">
+                        <div class="slider-ticks">
+                            <span>2.0</span>
+                            <span class="tick-avg" style="left: 31.7%">Versi (2.8)</span>
+                            <span class="tick-avg" style="left: 39.7%">Virgi (3.0)</span>
+                            <span class="tick-avg" style="left: 56.7%">Setosa (3.4)</span>
+                            <span>4.5</span>
+                        </div>
+                    </div>
+
+                    <!-- Petal Length -->
+                    <div class="control-group">
+                        <div class="control-header">
+                            <label for="petal-length-slider">Petal Length (cm)</label>
+                            <div class="value-inputs">
+                                <input type="number" id="petal-length-num" min="1.0" max="7.0" step="0.1" value="1.4" class="num-input" aria-label="Petal Length Number Input">
+                                <span class="unit">cm</span>
+                            </div>
+                        </div>
+                        <input type="range" id="petal-length-slider" name="petal_length" min="1.0" max="7.0" step="0.1" value="1.4" class="slider-input">
+                        <div class="slider-ticks">
+                            <span>1.0</span>
+                            <span class="tick-avg" style="left: 7.7%">Setosa (1.46)</span>
+                            <span class="tick-avg" style="left: 54.0%">Versi (4.26)</span>
+                            <span class="tick-avg" style="left: 75.8%">Virgi (5.55)</span>
+                            <span>7.0</span>
+                        </div>
+                    </div>
+
+                    <!-- Petal Width -->
+                    <div class="control-group">
+                        <div class="control-header">
+                            <label for="petal-width-slider">Petal Width (cm)</label>
+                            <div class="value-inputs">
+                                <input type="number" id="petal-width-num" min="0.1" max="2.5" step="0.1" value="0.2" class="num-input" aria-label="Petal Width Number Input">
+                                <span class="unit">cm</span>
+                            </div>
+                        </div>
+                        <input type="range" id="petal-width-slider" name="petal_width" min="0.1" max="2.5" step="0.1" value="0.2" class="slider-input">
+                        <div class="slider-ticks">
+                            <span>0.1</span>
+                            <span class="tick-avg" style="left: 5.8%">Setosa (0.24)</span>
+                            <span class="tick-avg" style="left: 50.0%">Versi (1.33)</span>
+                            <span class="tick-avg" style="left: 80.0%">Virgi (2.03)</span>
+                            <span>2.5</span>
+                        </div>
+                    </div>
+
+                    <!-- Preset Quick Select -->
+                    <div class="presets-section">
+                        <h3>Quick Presets</h3>
+                        <div class="preset-buttons">
+                            <button type="button" id="preset-setosa" class="btn-preset" data-sepal-len="5.0" data-sepal-wid="3.4" data-petal-len="1.5" data-petal-wid="0.2">
+                                <span class="preset-dot setosa"></span>Setosa Avg
+                            </button>
+                            <button type="button" id="preset-versicolor" class="btn-preset" data-sepal-len="5.9" data-sepal-wid="2.8" data-petal-len="4.2" data-petal-wid="1.3">
+                                <span class="preset-dot versicolor"></span>Versicolor Avg
+                            </button>
+                            <button type="button" id="preset-virginica" class="btn-preset" data-sepal-len="6.6" data-sepal-wid="3.0" data-petal-len="5.6" data-petal-wid="2.0">
+                                <span class="preset-dot virginica"></span>Virginica Avg
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btn-predict" class="btn-primary">
+                        <span>Classify Species</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right Panel: Results & Analytics -->
+            <div class="results-column">
+                
+                <!-- Prediction Output Card -->
+                <section class="dashboard-card results-panel" id="results-card">
+                    
+                    <!-- Awaiting State -->
+                    <div class="awaiting-state" id="awaiting-state">
+                        <div class="flower-pulse">🌸</div>
+                        <h3>Awaiting Input</h3>
+                        <p>Modify the values on the left and hit the classify button to analyze the iris flower.</p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div class="loading-state hidden" id="loading-state">
+                        <div class="skeleton-loader-circle"></div>
+                        <div class="skeleton-loader-bar short"></div>
+                        <div class="skeleton-loader-bar long"></div>
+                        <p>Processing measurements with Logistic Regression...</p>
+                    </div>
+
+                    <!-- Result State -->
+                    <div class="result-state hidden" id="result-state">
+                        <div class="result-top">
+                            <div class="species-info">
+                                <span class="category-tag">Predicted Species</span>
+                                <h2 id="result-species" class="species-title">Iris Setosa</h2>
+                                <div class="confidence-container">
+                                    <div class="confidence-bar-outer">
+                                        <div id="result-confidence-bar" class="confidence-bar-inner" style="width: 0%"></div>
+                                    </div>
+                                    <span id="result-confidence-text" class="confidence-text">98.7% Confidence</span>
+                                </div>
+                            </div>
+                            <div class="flower-image-container">
+                                <img id="result-image" src="/static/images/iris_setosa.png" alt="Iris Flower" class="flower-img">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Engineered Features Breakdown Card -->
+                <section class="dashboard-card analytics-panel hidden" id="analytics-card">
+                    <div class="card-header">
+                        <h2>Engineered Features</h2>
+                        <p class="card-desc">7 calculated metrics utilized by the machine learning model.</p>
+                    </div>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-label">Sepal Ratio</span>
+                            <span class="metric-formula">SepalLength / SepalWidth</span>
+                            <span id="feat-sepal-ratio" class="metric-value">-</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Petal Ratio</span>
+                            <span class="metric-formula">PetalLength / PetalWidth</span>
+                            <span id="feat-petal-ratio" class="metric-value">-</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Sepal Area</span>
+                            <span class="metric-formula">SepalLength &times; SepalWidth</span>
+                            <span id="feat-sepal-area" class="metric-value">-</span>
+                            <span class="metric-unit">cm&sup2;</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Petal Area</span>
+                            <span class="metric-formula">PetalLength &times; PetalWidth</span>
+                            <span id="feat-petal-area" class="metric-value">-</span>
+                            <span class="metric-unit">cm&sup2;</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Length Difference</span>
+                            <span class="metric-formula">SepalLength &minus; PetalLength</span>
+                            <span id="feat-length-diff" class="metric-value">-</span>
+                            <span class="metric-unit">cm</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Width Difference</span>
+                            <span class="metric-formula">SepalWidth &minus; PetalWidth</span>
+                            <span id="feat-width-diff" class="metric-value">-</span>
+                            <span class="metric-unit">cm</span>
+                        </div>
+                        <div class="metric-card span-2">
+                            <span class="metric-label">Calculated Flower Volume</span>
+                            <span class="metric-formula">SepalArea &times; PetalArea</span>
+                            <span id="feat-volume" class="metric-value">-</span>
+                            <span class="metric-unit">cm&sup4;</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <footer class="app-footer">
+            <p>Built with Flask, Logistic Regression, HTML5, CSS3, &amp; Vanilla JavaScript.</p>
+        </footer>
+    </div>
+
+    <!-- Custom JS Link -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
